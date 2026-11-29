@@ -24,7 +24,7 @@
     "@capacitor/android": "8.6.2",
     "@capacitor/assets": "4.0.0",
     "@capacitor/cli": "8.6.2",
-    "@capacitor/ios": "8.6.2",
+    "@capacitor/ios": "8.6.3",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@tauri-apps/cli": "2.12.4",
