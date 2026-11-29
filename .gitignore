@@ -1,0 +1,44 @@
+target/
+/data/
+node_modules/
+.idea/
+*.iml
+*.log
+.env
+.env.*
+!.env.example
+*.mv.db
+*.trace.db
+*.db
+.DS_Store
+Thumbs.db
+dist/
+runtime/
+
+# Local working notes (not for the repo)
+PROGRESS.md
+.vercel/
+.superpowers/
+.hallmark/
+.impeccable/
+test-results/
+playwright-report/
+scripts/exercises/.cache/
+.claude/
+
+# Owner guides (Indonesian). Private: not in Git and not in the source zip.
+docs/PLANS.md
+docs/PAYMENTS.md
+docs/PUBLISHING.md
+
+# Admin bundle (built, served only by api/admin-shell.js)
+admin-dist/
+
+# Native build output
+src-tauri/target/
+src-tauri/gen/
+android/
+ios/
+
+# Source zip output
+release/

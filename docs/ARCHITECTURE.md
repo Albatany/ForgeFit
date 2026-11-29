@@ -1,51 +1,52 @@
-# Architecture and design decisions
+# Architecture
 
-ForgeFit is a single deployable Java application. Spring serves both the static frontend and the `/api` endpoints from the same origin. This avoids CORS configuration, a frontend development server, and browser storage of bearer tokens.
+ForgeFit 2 is a static web app that does all of its work on the device. A small optional cloud adds accounts,
+plans, backups and leaderboards. The same web build runs in the browser, inside Capacitor on Android and iOS, and
+inside Tauri on desktop.
 
-## Request flow
+## On the device
 
-1. The page requests `/api/auth/csrf` and receives a masked CSRF token tied to a session.
-2. Registration validates the input, normalizes email, and stores a BCrypt hash.
-3. Spring Security processes the form-encoded login and handles session fixation protection. The client fetches a fresh CSRF token after login.
-4. Authenticated requests resolve the account from the server’s principal. Clients cannot select a different owner ID.
-5. Controllers validate input. `TrainingService` checks ownership and uses parameterized SQL.
-6. Multi-table writes use database transactions. Flyway owns schema changes.
-7. The browser derives charts and summaries from that account’s saved records.
+- **Build.** Vanilla JavaScript modules bundled by Vite. A service worker written at build time caches the app shell
+  so it opens offline. Fonts, icons, the body map and the movement animations are bundled; nothing loads from a CDN.
+- **Storage.** One IndexedDB database per profile (`forgefit-profile-<id>`) plus a small registry
+  (`forgefit-registry`) that lists profiles and device settings. A profile's PIN is an Argon2id hash. Deleting a
+  profile deletes its database. Backups are JSON files; ForgeFit 1.x exports import into a profile.
+- **Screens** render HTML strings from the in-memory state of the open profile and use one delegated event
+  handler. Every visible string comes from `src/i18n/locales`.
+- **Domain logic** (`src/domain`) is pure and tested: stats, calories, nutrition, recovery, achievements, renewal
+  reminders, leaderboard summaries. Numbers and their sources are in `docs/science.md`.
+- **Plans** are read in one place: `capabilities()` in `src/domain/entitlements.js`, from `config/plans.json`.
 
-## Data relationships
+## Optional cloud (Supabase)
 
-| Parent | Child | Relationship |
-| --- | --- | --- |
-| `app_user` | `workout_plan` | One account owns many plans |
-| `workout_plan` | `plan_exercise` | An ordered list of planned movements |
-| `exercise` | `plan_exercise` | Catalog reference |
-| `app_user` | `training_session` | One account owns many completed sessions |
-| `training_session` | `session_set` | An ordered list of completed sets |
-| `exercise` | `session_set` | Catalog reference |
-| `app_user` | `weight_entry` | At most one weight per calendar day |
+Nothing in the cloud is needed for the journal. `@supabase/supabase-js` loads only when a cloud screen is used.
 
-Completed sessions store the session name independently of plans. Deleting or editing a plan therefore preserves history. Deleting a session cascades to its sets. Duplicate weight dates are updated transactionally; locking the owning user row serializes concurrent same-user writes on H2 and PostgreSQL.
+- **Accounts.** Supabase Auth with email and password or an email link. Each local profile can link its own
+  account; the session is stored in that profile's database.
+- **Entitlements.** One row per user, written only by the server. The `entitlement` Edge Function returns a token
+  signed with Ed25519 (private key in Supabase Vault). The app checks the signature and trusts the token offline
+  for up to 14 days, never past the end of a paid period.
+- **Payments.** `checkout` creates a payment with the price from the database. A provider (in this release a
+  sandbox stand-in, `mock-provider`) calls `payment-webhook` with an HMAC-signed event; the webhook applies each
+  event once, checks the amount, and extends the plan. Every step is written to an append-only audit log.
+- **Backups.** A private storage bucket with one folder per user. The upload policy allows only as many files as
+  the plan includes.
+- **Leaderboards.** Opt-in. The app sends per-session totals; the server refuses impossible values, holds unlikely
+  ones for review, and computes the boards in security-definer functions that return only nickname, avatar and value.
+- **Security model.** Row level security on every table, explicit grants, privileged functions in an unexposed
+  `private` schema or callable only by the service role. SQL tests in `supabase/tests` check the rules.
 
-## Security choices
+## Admin panel
 
-- Cookie-based Spring Security sessions, BCrypt cost 12, HTTP-only cookies, SameSite=Lax.
-- CSRF protection remains on for registration, login, logout, and all other writes.
-- A per-process, IP-based attempt limiter bounds authentication requests to 30 per 10 minutes. A trusted edge limiter is needed when sharing an internet deployment.
-- Email and all dynamic browser text are escaped; user content is not rendered as executable HTML.
-- Content Security Policy restricts scripts and styles to this origin; frames are denied.
-- No user-controlled SQL fragments. Internal table names are fixed constants; values are bound parameters.
-- API responses are never stored in the service-worker cache. Passwords never leave the database layer.
+The panel lives at a secret path that exists only in the hosting environment (`ADMIN_PATH`). `middleware.js`
+rewrites that path to `api/admin-shell.js`; everything else passes through. The shell serves a sign-in page; the
+panel code itself (built separately into `admin-dist/`, never into `dist/`) is sent only after the `admin` Edge
+Function accepts the caller. Admins need a password (with lockout) and a TOTP code renewed every 30 minutes. The
+admin role is a row in `admin_users`, which clients can neither read nor write.
 
-## Tradeoffs worth discussing in an interview
+## Wrappers and delivery
 
-Spring JDBC makes ownership and transactions visible and easy to explain. A larger domain could use repositories and JPA, but neither is necessary to ship this focused application.
-
-The frontend is plain JavaScript with a small state object and hash routes. It has no compile pipeline. Larger teams may prefer TypeScript and a component framework. `app.js` and the styles can be split into modules as the UI grows.
-
-`GET /api/data` returns the account’s complete history. That keeps a personal journal simple but is not intended for millions of rows. Pagination, aggregate endpoints, and batched child queries are useful next steps at larger scale; the current read paths perform per-plan/per-session queries.
-
-An unfinished workout lives only in that tab’s session storage. This preserves it through refresh without treating incomplete sets as completed history. Cross-device drafts would require a server-side draft table and conflict handling.
-
-The PWA caches only public shell assets. It intentionally does not claim offline training writes. Offline sync would require an explicit write queue, idempotency keys, user-visible sync state, and conflict resolution. Repeated manual/API session submissions are not currently deduplicated; the UI disables Save while a request is pending.
-
-Weights use decimal database columns. Summary arithmetic uses `BigDecimal` for saved-session volume, then JavaScript numbers for display and charts. Dates are calendar dates without timezone conversion; backend future-date validation follows the server timezone. For globally distributed users, add an explicit per-user timezone policy.
+- Capacitor (`capacitor.config.json`) and Tauri (`src-tauri/`) load the same `dist/`. Mobile builds only offer
+  store billing, as the app stores require.
+- GitHub Actions runs lint, tests, the build check and Playwright on every push; a version tag builds every platform,
+  writes SHA-256 checksums and opens a draft release.
