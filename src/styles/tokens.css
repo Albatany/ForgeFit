@@ -1,0 +1,119 @@
+/* Hallmark · checked: 2026-11-29 · genre: modern-minimal (inferred) · shape: app screen
+ * floor: 0 FAIL · fixed: 4 (20 stamp, F5 icon coin, F6 tabular stat, F19 weights 4 to 3)
+ * waived: 26a, 26b (sloplint reads index.html, but Vite injects this CSS from JS; :focus-visible lives in base.css, :active in components.css)
+ * waived: 56 (.modal-head sticks inside the dialog's own scroller, never alongside .topbar)
+ * waived: 62 (.check .icon is checkbox state via :has(input:checked), not a script reveal; the checkbox itself is visible)
+ * built: the project · redesign: polish · v2.0.0 */
+/* ForgeFit design tokens. DESIGN.md and this file are the only sources of tokens.
+   Palette read from ForgeFit-Maskot.png (never edited): yellow #FFFF01/#FFFF47, maroon #470101,
+   brown #361400, red #E30001, orange #FF8001/#D55D01; lime from the unchanged dumbbell logo. */
+
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource/barlow/files/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("@fontsource/barlow/files/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url("@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+
+  /* Ground: warm iron, tinted toward the mascot's maroon */
+  --c-bg: #140f0e;
+  --c-surface-1: #1b1617;
+  --c-surface-2: #241e1f;
+  --c-surface-3: #2e2627;
+  --c-line: #3d3334;
+  --c-line-strong: #5c4f50;
+  --c-line-input: #83757a;
+
+  /* Ink */
+  --c-text: #f6f1ea;
+  --c-text-muted: #bdb1aa;
+  --c-text-subtle: #978a84;
+
+  /* Roles */
+  --c-accent: #ffe94d;          /* action: primary buttons, focus, selection */
+  --c-accent-press: #f5d81f;
+  --c-accent-soft: #3a3313;     /* tinted fill behind accent text */
+  --c-on-accent: #2a0707;       /* maroon ink on yellow */
+  --c-heat: #ff8a1f;            /* streaks, intensity, achievements */
+  --c-heat-soft: #3d2413;
+  --c-ember: #d55d01;
+  --c-success: #c9f27a;         /* completed sets, goals met (logo lime) */
+  --c-success-soft: #27311a;
+  --c-on-success: #18200c;
+  --c-danger: #ff6b5e;
+  --c-danger-fill: #e3261c;
+  --c-danger-soft: #3d1a17;
+  --c-on-danger: #ffffff;
+  --c-scrim: rgb(8 5 5 / 0.72);
+  --c-muscle-idle: #3a3031;
+  --c-muscle-primary: var(--c-heat);
+  --c-muscle-secondary: #9b5a2a;
+
+  /* Type */
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --text-xs: 0.75rem;    /* 12: captions, chart ticks only */
+  --text-sm: 0.875rem;   /* 14: labels, meta */
+  --text-md: 1rem;       /* 16: body */
+  --text-lg: 1.125rem;   /* 18: lead, card titles */
+  --text-xl: 1.25rem;    /* 20: h3 */
+  --text-2xl: 1.5rem;    /* 24: h2 */
+  --text-3xl: 2rem;      /* 32: h1, stat values */
+  --text-4xl: 2.5rem;    /* 40: display */
+  --text-5xl: 3.5rem;    /* 56: celebration numbers */
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.55;
+  --weight-regular: 400;
+  --weight-medium: 600;     /* three weights shipped: 400, 600, 700 (700 = display face only) */
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Space: 4 px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape */
+  --radius-sm: 6px;      /* inputs, chips, badges */
+  --radius-md: 10px;     /* buttons, list rows */
+  --radius-lg: 16px;     /* panels, dialogs */
+  --radius-pill: 999px;
+  --border-1: 1px;
+
+  /* Depth: elevation by lightness; one shadow for floating layers */
+  --shadow-float: 0 12px 40px rgb(0 0 0 / 0.55);
+
+  /* Size */
+  --tap: 44px;
+  --sidebar-w: 240px;
+  --container: 1200px;
+  --measure: 68ch;
+
+  /* Motion: transform and opacity only */
+  --dur-micro: 120ms;
+  --dur-state: 200ms;
+  --dur-enter: 320ms;
+  --dur-celebrate: 900ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --z-sticky: 10;
+  --z-nav: 20;
+  --z-dialog: 50;
+  --z-toast: 60;
+}
+
+/* Low-power mode and reduced motion collapse every duration. Feedback stays (state changes are instant). */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-micro: 0ms; --dur-state: 0ms; --dur-enter: 0ms; --dur-celebrate: 0ms; }
+}
+:root[data-motion="low"] { --dur-micro: 0ms; --dur-state: 0ms; --dur-enter: 0ms; --dur-celebrate: 0ms; }
