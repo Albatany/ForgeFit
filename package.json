@@ -40,7 +40,7 @@
     "@fontsource/barlow": "^5.3.0",
     "@fontsource/barlow-condensed": "^5.3.0",
     "@supabase/supabase-js": "2.119.0",
-    "@vercel/functions": "3.11.1",
+    "@vercel/functions": "3.11.4",
     "dexie": "^4.4.7",
     "hash-wasm": "^4.13.0"
   }
