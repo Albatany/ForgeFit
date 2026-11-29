@@ -103,7 +103,7 @@ jobs:
     if: always() && needs.web.result == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: artifacts, merge-multiple: true }
       - name: Checksums
         run: |
