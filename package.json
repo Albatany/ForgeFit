@@ -27,7 +27,7 @@
     "@capacitor/ios": "8.6.2",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
-    "@tauri-apps/cli": "2.12.4",
+    "@tauri-apps/cli": "2.12.6",
     "eslint": "^10.16.0",
     "fake-indexeddb": "^6.2.8",
     "globals": "^17.14.0",
