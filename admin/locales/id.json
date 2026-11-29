@@ -1,0 +1,117 @@
+{
+ "title": "Admin ForgeFit",
+ "signIn": "Masuk",
+ "email": "Email",
+ "password": "Kata sandi",
+ "continue": "Lanjut",
+ "invalid": "Data itu tidak bisa dipakai untuk panel admin.",
+ "locked": "Terlalu banyak percobaan. Coba lagi dalam {minutes} menit.",
+ "error": "Ada yang salah. Coba lagi.",
+ "mfaSetupTitle": "Pasang verifikasi dua langkah",
+ "mfaSetupText": "Pindai dengan aplikasi authenticator, lalu masukkan kode 6 digit yang muncul. Kode ini dibutuhkan setiap kali masuk.",
+ "mfaSecret": "Tidak bisa memindai? Masukkan kunci ini secara manual:",
+ "mfaTitle": "Masukkan kode",
+ "mfaText": "Buka aplikasi authenticator dan masukkan kode 6 digit untuk ForgeFit.",
+ "code": "Kode 6 digit",
+ "verify": "Verifikasi",
+ "badCode": "Kode itu tidak cocok. Cek jam di ponsel lalu coba lagi.",
+ "reverifyTitle": "Konfirmasi bahwa ini kamu",
+ "reverifyText": "Sesi admin butuh kode baru setiap 30 menit.",
+ "idle": "Keluar otomatis setelah 15 menit tanpa aktivitas.",
+ "signOut": "Keluar",
+ "sandbox": "Pembayaran masih sandbox. Tidak ada uang sungguhan yang berpindah.",
+ "tabs": {
+  "overview": "Ringkasan",
+  "users": "Pengguna",
+  "review": "Antrean tinjauan",
+  "payments": "Pembayaran",
+  "audit": "Log audit",
+  "blocklist": "Filter nama panggilan"
+ },
+ "overview": {
+  "users": "Akun",
+  "newUsers7d": "Baru dalam 7 hari",
+  "optedIn": "Ikut papan peringkat",
+  "held": "Menunggu tinjauan",
+  "paid30d": "Lunas (30 hari)",
+  "failed30d": "Gagal (30 hari)",
+  "backups": "Backup cloud",
+  "plans": "Paket saat ini"
+ },
+ "users": {
+  "search": "Cari email atau nama panggilan",
+  "searchButton": "Cari",
+  "email": "Email",
+  "nickname": "Nama panggilan",
+  "plan": "Paket",
+  "until": "Sampai",
+  "created": "Bergabung",
+  "lastSeen": "Terakhir masuk",
+  "admin": "admin",
+  "setPlan": "Ubah paket",
+  "resetNickname": "Reset nama panggilan",
+  "none": "Tidak ada akun yang cocok.",
+  "lifetime": "seumur hidup"
+ },
+ "setPlan": {
+  "title": "Ubah paket untuk {email}",
+  "plan": "Paket",
+  "days": "Hari dari hari ini",
+  "lifetime": "Seumur hidup (khusus Pro)",
+  "reason": "Alasan (disimpan di log audit)",
+  "save": "Simpan paket",
+  "done": "Paket diubah."
+ },
+ "reasonPrompt": "Alasan (disimpan di log audit):",
+ "confirmReset": "Reset nama panggilan ini dan keluarkan akun dari papan peringkat?",
+ "nicknameReset": "Nama panggilan direset.",
+ "review": {
+  "none": "Tidak ada yang menunggu tinjauan.",
+  "approve": "Setujui",
+  "remove": "Hapus",
+  "confirmRemove": "Hapus entri ini dari papan untuk selamanya?",
+  "reasons": {
+   "volume_session": "Volume sangat tinggi dalam satu sesi",
+   "volume_rate": "Volume per menit tidak biasa",
+   "set_rate": "Banyak set untuk durasi yang dicatat",
+   "cardio_session": "Sesi kardio sangat lama",
+   "sessions_per_day": "Sesi kekuatan ketiga di hari yang sama"
+  },
+  "day": "Hari",
+  "values": "Nilai",
+  "reason": "Alasan ditahan",
+  "valueLine": "{kg} kg, {sets} set, {min} menit, {cardio} menit kardio"
+ },
+ "payments": {
+  "none": "Belum ada pembayaran.",
+  "refund": "Refund (sandbox)",
+  "confirmRefund": "Refund pembayaran sandbox ini? Pengguna kembali ke Gratis.",
+  "refunded": "Refund tercatat: {result}.",
+  "sandboxTag": "sandbox"
+ },
+ "audit": {
+  "none": "Belum ada entri.",
+  "when": "Waktu",
+  "who": "Siapa",
+  "action": "Aksi",
+  "target": "Akun"
+ },
+ "blocklist": {
+  "text": "Nama panggilan yang mengandung salah satu istilah ini ditolak. Nama yang sudah ada tidak diubah.",
+  "add": "Tambah istilah",
+  "term": "Istilah",
+  "remove": "Hapus"
+ },
+ "more": "Tampilkan lagi",
+ "errors": {
+  "unknown_plan": "Paket tidak dikenal.",
+  "lifetime_is_pro": "Seumur hidup hanya untuk Pro.",
+  "bad_days": "Hari harus antara 1 dan 3660.",
+  "reason_required": "Tulis alasan (minimal 3 karakter).",
+  "unknown_user": "Akun itu sudah tidak ada.",
+  "bad_decision": "Keputusan tidak dikenal.",
+  "not_held": "Entri itu sudah ditinjau.",
+  "unknown_payment": "Pembayaran itu sudah tidak ada."
+ },
+ "loading": "Memuat…"
+}

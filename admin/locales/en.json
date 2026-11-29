@@ -1,0 +1,117 @@
+{
+ "title": "ForgeFit admin",
+ "signIn": "Sign in",
+ "email": "Email",
+ "password": "Password",
+ "continue": "Continue",
+ "invalid": "Those details don't work for the admin panel.",
+ "locked": "Too many attempts. Try again in {minutes} minutes.",
+ "error": "Something went wrong. Try again.",
+ "mfaSetupTitle": "Set up two-step sign-in",
+ "mfaSetupText": "Scan this with an authenticator app, then enter the 6-digit code it shows. You'll need it every time you sign in.",
+ "mfaSecret": "Can't scan? Enter this key by hand:",
+ "mfaTitle": "Enter your code",
+ "mfaText": "Open your authenticator app and enter the 6-digit code for ForgeFit.",
+ "code": "6-digit code",
+ "verify": "Verify",
+ "badCode": "That code didn't work. Check the time on your phone and try again.",
+ "reverifyTitle": "Confirm it's you",
+ "reverifyText": "Admin sessions need a fresh code every 30 minutes.",
+ "idle": "Signed out after 15 minutes without activity.",
+ "signOut": "Sign out",
+ "sandbox": "Payments are sandbox only. No real money moves.",
+ "tabs": {
+  "overview": "Overview",
+  "users": "Users",
+  "review": "Review queue",
+  "payments": "Payments",
+  "audit": "Audit log",
+  "blocklist": "Nickname filter"
+ },
+ "overview": {
+  "users": "Accounts",
+  "newUsers7d": "New in 7 days",
+  "optedIn": "On leaderboards",
+  "held": "Waiting for review",
+  "paid30d": "Paid (30 days)",
+  "failed30d": "Failed (30 days)",
+  "backups": "Cloud backups",
+  "plans": "Plans now"
+ },
+ "users": {
+  "search": "Search email or nickname",
+  "searchButton": "Search",
+  "email": "Email",
+  "nickname": "Nickname",
+  "plan": "Plan",
+  "until": "Until",
+  "created": "Joined",
+  "lastSeen": "Last sign-in",
+  "admin": "admin",
+  "setPlan": "Change plan",
+  "resetNickname": "Reset nickname",
+  "none": "No accounts match.",
+  "lifetime": "lifetime"
+ },
+ "setPlan": {
+  "title": "Change plan for {email}",
+  "plan": "Plan",
+  "days": "Days from today",
+  "lifetime": "Lifetime (Pro only)",
+  "reason": "Reason (kept in the audit log)",
+  "save": "Save plan",
+  "done": "Plan changed."
+ },
+ "reasonPrompt": "Reason (kept in the audit log):",
+ "confirmReset": "Reset this nickname and take the account off the leaderboards?",
+ "nicknameReset": "Nickname reset.",
+ "review": {
+  "none": "Nothing is waiting for review.",
+  "approve": "Approve",
+  "remove": "Remove",
+  "confirmRemove": "Remove this entry from the boards for good?",
+  "reasons": {
+   "volume_session": "Very high volume in one session",
+   "volume_rate": "Volume per minute is unusually high",
+   "set_rate": "Many sets for the time logged",
+   "cardio_session": "Very long cardio session",
+   "sessions_per_day": "Third strength session that day"
+  },
+  "day": "Day",
+  "values": "Values",
+  "reason": "Why held",
+  "valueLine": "{kg} kg, {sets} sets, {min} min, {cardio} min cardio"
+ },
+ "payments": {
+  "none": "No payments yet.",
+  "refund": "Refund (sandbox)",
+  "confirmRefund": "Refund this sandbox payment? The user goes back to Free.",
+  "refunded": "Refund recorded: {result}.",
+  "sandboxTag": "sandbox"
+ },
+ "audit": {
+  "none": "No entries yet.",
+  "when": "When",
+  "who": "Who",
+  "action": "Action",
+  "target": "Account"
+ },
+ "blocklist": {
+  "text": "Nicknames containing any of these terms are refused. Existing nicknames are not changed.",
+  "add": "Add term",
+  "term": "Term",
+  "remove": "Remove"
+ },
+ "more": "Show more",
+ "errors": {
+  "unknown_plan": "Unknown plan.",
+  "lifetime_is_pro": "Lifetime is only for Pro.",
+  "bad_days": "Days must be between 1 and 3660.",
+  "reason_required": "Write a reason (at least 3 characters).",
+  "unknown_user": "That account no longer exists.",
+  "bad_decision": "Unknown decision.",
+  "not_held": "That entry was already reviewed.",
+  "unknown_payment": "That payment no longer exists."
+ },
+ "loading": "Loading…"
+}

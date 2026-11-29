@@ -1,0 +1,35 @@
+ForgeFit
+Copyright (c) 2026 ForgeFit contributors
+
+The source code is licensed under the MIT License (see LICENSE), with these exceptions.
+
+Name, logo and mascot
+  The name "ForgeFit", the dumbbell logo (public/icons, assets/icon*.png, src-tauri/icons) and the ForgeFit
+  mascot (public/mascot, ForgeFit-Maskot.png) are not covered by the MIT License. All rights reserved.
+  Forks must use their own name, logo and mascot.
+
+Exercise data
+  Exercise facts (names, muscles, equipment, level, category, mechanic) come from free-exercise-db,
+  https://github.com/yuhonas/free-exercise-db, commit f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5,
+  released under the Unlicense (public domain dedication). Steps, cues and safety notes for the verified
+  exercises are original text under the MIT License. See DATA_SOURCES.md.
+
+Fonts (bundled)
+  Barlow and Barlow Condensed, via @fontsource/barlow and @fontsource/barlow-condensed,
+  SIL Open Font License 1.1.
+
+Runtime libraries (bundled in the app)
+  Dexie.js                 Apache License 2.0
+  hash-wasm                MIT License
+  @supabase/supabase-js    MIT License (loaded only for cloud features)
+  @capacitor/core          MIT License (mobile builds)
+
+Server and build tools (not bundled in the web app)
+  @vercel/functions        Apache License 2.0 (routing middleware)
+  Capacitor CLI/platforms  MIT License
+  Tauri CLI                Apache License 2.0 or MIT License
+  Vite, Vitest             MIT License
+  Playwright               Apache License 2.0
+  H2 Database (tools/legacy-export, reads ForgeFit 1.x databases)  MPL 2.0 or EPL 1.0
+
+Each package keeps its own license text in node_modules or its Maven/Cargo distribution.

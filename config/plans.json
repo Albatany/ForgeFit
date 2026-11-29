@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "note": "Prices and limits live here, never in code. Reference prices approved by the owner on 2026-11-29 (yearly = 10 x monthly, Lifetime = 2.5 x Pro yearly).",
+  "defaultCurrency": { "ID": "IDR", "*": "USD" },
+  "offlineGraceDays": 14,
+  "renewalReminderDays": 3,
+  "qrisGraceDays": 3,
+  "products": [
+    { "id": "plus-monthly", "plan": "plus", "interval": "month", "prices": { "IDR": 50000, "USD": 15 } },
+    { "id": "plus-yearly", "plan": "plus", "interval": "year", "prices": { "IDR": 500000, "USD": 150 } },
+    { "id": "pro-monthly", "plan": "pro", "interval": "month", "prices": { "IDR": 150000, "USD": 25 } },
+    { "id": "pro-yearly", "plan": "pro", "interval": "year", "prices": { "IDR": 1500000, "USD": 250 } },
+    { "id": "pro-lifetime", "plan": "pro", "interval": "lifetime", "prices": { "IDR": 3750000, "USD": 625 } }
+  ],
+  "plans": {
+    "free": {
+      "sim2d": "basic", "nutrition": "basic", "personalAchievements": "basic",
+      "leaderboardBoards": ["volume-week", "consistency"], "analyticsDays": 90,
+      "cloudBackup": false, "backupVersions": 0, "mode3d": false, "badge": null
+    },
+    "plus": {
+      "sim2d": "all", "nutrition": "full", "personalAchievements": "all",
+      "leaderboardBoards": "all", "analyticsDays": null,
+      "cloudBackup": true, "backupVersions": 3, "mode3d": false, "badge": null
+    },
+    "pro": {
+      "sim2d": "all", "nutrition": "full", "personalAchievements": "all",
+      "leaderboardBoards": "all", "analyticsDays": null,
+      "cloudBackup": true, "backupVersions": 10, "mode3d": true, "badge": "pro"
+    }
+  },
+  "alwaysFree": ["exerciseSafety", "whyThisNumber", "dataExport", "dataImport", "workoutLogging", "fullJournal", "personalRecords", "bodyMap", "calorieCalculator", "sessionSummary", "recovery", "globalAchievements"]
+}
